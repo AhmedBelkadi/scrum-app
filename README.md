@@ -143,6 +143,14 @@ Once the application is running, access Swagger UI at:
 http://localhost:8080/swagger-ui.html
 ```
 
+## 🐳 Docker
+
+```bash
+docker compose up -d --build
+```
+
+This starts the app (port 8080) alongside a Postgres database. Swagger/OpenAPI docs are available at `/v3/api-docs` and `/swagger-ui.html` once it's up.
+
 ## 📚 API Endpoints
 
 ### Authentication
