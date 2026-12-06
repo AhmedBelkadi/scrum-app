@@ -149,7 +149,18 @@ http://localhost:8080/swagger-ui.html
 docker compose up -d --build
 ```
 
-This starts the app (port 8080) alongside a Postgres database. Swagger/OpenAPI docs are available at `/v3/api-docs` and `/swagger-ui.html` once it's up.
+This starts the app (port 8080) alongside a Postgres database and creates the schema automatically. Swagger/OpenAPI docs are available at `/v3/api-docs` and `/swagger-ui.html` once it's up.
+
+Try it:
+
+```bash
+curl -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' \
+  -d '{"email":"demo@example.com","password":"Passw0rd!123","firstName":"Demo","lastName":"User","role":"SCRUM_MASTER"}'
+curl -X POST http://localhost:8080/auth/login -H 'Content-Type: application/json' \
+  -d '{"email":"demo@example.com","password":"Passw0rd!123"}'
+```
+
+Set `JWT_SECRET` in your environment to override the demo signing key.
 
 ## 📚 API Endpoints
 

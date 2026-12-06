@@ -18,6 +18,8 @@ services:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/scrumdb6
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - JWT_SECRET=${JWT_SECRET:-demo-only-secret-change-me-at-least-32-characters-long}
     depends_on:
       - db
 
